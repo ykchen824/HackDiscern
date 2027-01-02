@@ -1,0 +1,41 @@
+{
+  "model_name": "HackDiscern-v2-Ablation-Algo",
+  "base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "tokenizer_model": "thinkingmachines/Inkling-2-Mini",
+  "lora_rank": 32,
+  "loss_fn": "stable_reinforce",
+  "loss_fn_config": {
+    "kl_coeff": 0.01,
+    "kl_estimator": "k3"
+  },
+  "async_steps_ahead": 1,
+  "sampling_mode": "balanced_source_category",
+  "multi_protocol": {
+    "native": 0.50,
+    "policy_binary": 0.25,
+    "policy_localization": 0.25
+  },
+  "effort_schedule": [
+    {"effort": 0.1, "weight": 0.25, "max_tokens": 2048},
+    {"effort": 0.25, "weight": 0.45, "max_tokens": 4096},
+    {"effort": 0.6, "weight": 0.30, "max_tokens": 6144}
+  ],
+  "learning_rate": 3e-5,
+  "lr_min_ratio": 0.2,
+  "group_size": 6,
+  "prompts_per_step": 8,
+  "total_steps": 80,
+  "temperature": 0.85,
+  "max_tokens": 6144,
+  "context_window": 65536,
+  "max_rl_prompt_tokens": 20000,
+  "ref_lambda": 1.0,
+  "parallel": 6,
+  "save_every_steps": 20,
+  "intermediate_ttl_days": 14,
+  "retry_max_attempts": 8,
+  "retry_base_delay_sec": 5.0,
+  "retry_max_delay_sec": 120.0,
+  "seed": 42,
+  "output_dir": "outputs/hackdiscern_v2_ablation_algo"
+}

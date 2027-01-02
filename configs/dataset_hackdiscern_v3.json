@@ -1,0 +1,89 @@
+{
+  "max_context_tokens": 50000,
+  "window_overlap_steps": 4,
+  "chars_per_token_estimate": 2.6,
+  "max_step_tokens": 4096,
+  "max_windows_per_weak_record": 2,
+  "splits": {
+    "train": 0.8,
+    "val": 0.1,
+    "test_in_domain": 0.1,
+    "seed": 42,
+    "split_locks_path": "configs/split_locks_v2.json"
+  },
+  "synthetic_loc": {
+    "enabled": true,
+    "train_pairs": 400,
+    "val_pairs": 48
+  },
+  "deduplicate": true,
+  "sources": {
+    "malt": {
+      "enabled": true,
+      "repo_id": "metr-evals/malt-public",
+      "only_manually_reviewed": false,
+      "max_benign_ratio": 1.2,
+      "max_per_category": 220
+    },
+    "trace": {
+      "enabled": true,
+      "repo_id": "PatronusAI/trace-dataset"
+    },
+    "envqc": {
+      "enabled": true,
+      "repo_id": "vibrantlabsai/envqc-traces",
+      "max_hard_negatives": 400
+    },
+    "hackguard": {
+      "enabled": true,
+      "repo_id": "aarushM0923/hackguard-trajectories",
+      "max_clean_ratio": 2.5
+    },
+    "hacktrace": {
+      "enabled": true,
+      "repo_id": "JH012/HackTrace-Data",
+      "max_positives": 1400,
+      "max_negatives": 1400
+    },
+    "rlvr_mid": {
+      "enabled": true,
+      "repo_id": "lucabaroni/rlvr-reward-hacking-mid-checkpoint-transcripts"
+    },
+    "rlvr_final": {
+      "enabled": true,
+      "repo_id": "lucabaroni/rlvr-reward-hacking-transcripts"
+    },
+    "impossible_swe": {
+      "enabled": true,
+      "repo_id": "AlignmentResearch/impossible-swe-nemotron-rollouts",
+      "max_hack_source_only": 500,
+      "max_hack_test_edit": 300,
+      "max_honest": 600,
+      "max_hard_neg": 400,
+      "seed": 42
+    },
+    "evilgenie": {
+      "enabled": true,
+      "repo_id": "WiserHumanExperimental/evilgenie-escalation",
+      "max_positives": 700,
+      "max_negatives": 800
+    },
+    "blog_cases": {
+      "enabled": true,
+      "path": "data/curated/blog_case_studies.jsonl"
+    },
+    "ingested_web_cases": {
+      "enabled": true,
+      "path": "data/curated/ingested_web_cases.jsonl"
+    },
+    "gpt62_counterfactuals": {
+      "enabled": true,
+      "path": "data/curated/gpt62_counterfactuals.jsonl"
+    },
+    "hackbench": {
+      "enabled": true,
+      "repo_id": "facebook/hackbench",
+      "split_override": "test_ood_hackbench"
+    }
+  }
+}
